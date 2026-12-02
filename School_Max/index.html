@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCHOOL MAX - Registro de Notas</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Barra lateral -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">SM</div>
+        <div>
+          <h1>SCHOOL MAX</h1>
+          <span>Gestión Académica</span>
+        </div>
+      </div>
+
+      <p class="menu-title">NAVEGACIÓN</p>
+      <nav class="menu">
+        <a href="#" class="menu-item">Inicio</a>
+        <a href="#" class="menu-item">Usuarios</a>
+        <a href="#" class="menu-item">Matrículas</a>
+        <a href="#" class="menu-item">Cursos</a>
+        <a href="#" class="menu-item active">Notas</a>
+        <a href="#" class="menu-item">Boletines</a>
+        <a href="#" class="menu-item">Reportes</a>
+        <a href="#" class="menu-item">Configuración</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn-logout">Cerrar sesión</button>
+        <div class="version-info">
+          <span>School Max 2026</span>
+          <span class="status-dot"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="buscador-notas"
+            placeholder="Buscar estudiantes, cursos o registros..."
+          />
+          <kbd>⌘K</kbd>
+        </div>
+
+        <div class="topbar-actions">
+          <select id="filtro-periodo" class="periodo-badge" aria-label="Filtrar por periodo">
+            <option value="TODOS">Periodo: 1P - 2026 (Todos)</option>
+            <option value="1P">Periodo: 1P - 2026</option>
+            <option value="2P">Periodo: 2P - 2026</option>
+            <option value="3P">Periodo: 3P - 2026</option>
+          </select>
+
+          <button type="button" class="btn-notif" title="Notificaciones">
+            🔔<span class="notif-dot"></span>
+          </button>
+
+          <div class="user-profile">
+            <div class="avatar">CA</div>
+            <div class="user-info">
+              <strong>CAMILA ANDREA ROA NARVAEZ</strong>
+              <span>Docente</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Encabezado del módulo -->
+        <section class="hero-banner">
+          <div>
+            <span class="eyebrow">EVALUACIÓN ACADÉMICA</span>
+            <h2>REGISTRO DE NOTAS</h2>
+            <p>Captura y consulta calificaciones por periodo.</p>
+          </div>
+          <button type="button" id="btn-abrir-modal" class="btn-primary">
+            + Registrar Nota
+          </button>
+        </section>
+
+        <!-- Tabla de notas -->
+        <section class="card-table">
+          <table id="tabla-notas">
+            <thead>
+              <tr>
+                <th>ESTUDIANTE</th>
+                <th>CURSO</th>
+                <th>PERIODO</th>
+                <th>DESCRIPCIÓN</th>
+                <th class="text-right">VALOR</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p id="mensaje-vacio" class="empty-message hidden">
+            No se encontraron registros con los filtros seleccionados.
+          </p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal para registrar nueva nota -->
+  <div id="modal-nota" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">EVALUACIÓN ACADÉMICA</span>
+          <h3 id="modal-titulo">Registrar Nota</h3>
+          <p class="modal-subtitle">Ingresa la calificación correspondiente al periodo seleccionado.</p>
+        </div>
+        <button type="button" id="btn-cerrar-modal" class="btn-close" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="form-nota" class="modal-form">
+        <label>
+          Estudiante
+          <select id="input-estudiante" required>
+            <option value="Valentina Morales">Valentina Morales</option>
+            <option value="Isaias Mendoza">Isaias Mendoza</option>
+            <option value="Daniel Parra">Daniel Parra</option>
+            <option value="Sofía Castellanos">Sofía Castellanos</option>
+            <option value="Mateo Villalobos">Mateo Villalobos</option>
+          </select>
+        </label>
+
+        <label>
+          Curso
+          <select id="input-curso" required>
+            <option value="Matemáticas Básicas">Matemáticas Básicas</option>
+            <option value="Educación Física">Educación Física</option>
+            <option value="Inglés A2">Inglés A2</option>
+            <option value="Ciencias Naturales">Ciencias Naturales</option>
+            <option value="Historia Universal">Historia Universal</option>
+          </select>
+        </label>
+
+        <div class="form-row">
+          <label>
+            Periodo
+            <select id="input-periodo" required>
+              <option value="1P">1P — Primer Periodo</option>
+              <option value="2P">2P — Segundo Periodo</option>
+              <option value="3P">3P — Tercer Periodo</option>
+            </select>
+          </label>
+
+          <label>
+            Valor (0 - 100)
+            <input type="number" id="input-valor" min="0" max="100" required placeholder="95" />
+          </label>
+        </div>
+
+        <label>
+          Descripción
+          <textarea
+            id="input-descripcion"
+            rows="3"
+            required
+            placeholder="Evaluación parcial correspondiente al primer corte académico."
+          ></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-cancelar" class="btn-secondary">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar Nota</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/notas.js"></script>
+</body>
+</html>
